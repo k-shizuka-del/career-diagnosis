@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>就活キャリア診断 — LABS型</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:-apple-system,BlinkMacSystemFont,'Hiragino Sans','Yu Gothic',sans-serif;background:#f7f5ff;min-height:100vh;padding:20px 0 60px;}
+.w{max-width:540px;margin:0 auto;padding:1.5rem 1rem 3rem;}
+.hdr{text-align:center;margin-bottom:1.5rem;}
+.htitle{font-size:24px;font-weight:700;color:#26215C;line-height:1.35;margin-bottom:6px;}
+.hbadge{display:inline-block;font-size:12px;font-weight:600;color:#534AB7;background:#EEEDFE;border-radius:20px;padding:4px 14px;margin-bottom:6px;}
+.hsub{font-size:12px;color:#888;}
+.axis-row{display:flex;gap:6px;justify-content:center;margin-top:10px;flex-wrap:wrap;}
+.axis-pill{font-size:11px;font-weight:600;border-radius:20px;padding:3px 10px;border:1.5px solid;}
+.prog-wrap{margin-bottom:1rem;}
+.prog-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;}
+.prog-label{font-size:12px;color:#888;}
+.prog-num{font-size:13px;font-weight:600;color:#534AB7;}
+.pbar{height:8px;background:#EEEDFE;border-radius:4px;overflow:hidden;}
+.pfill{height:100%;border-radius:4px;transition:width 0.4s ease;}
+.qcard{background:#fff;border:2px solid #CECBF6;border-radius:22px;padding:1.75rem 1.4rem 1.4rem;margin-bottom:12px;}
+.qnum-badge{width:44px;height:44px;border-radius:50%;color:#fff;font-size:17px;font-weight:700;display:flex;align-items:center;justify-content:center;margin:0 auto 1rem;}
+.qtext{font-size:17px;font-weight:700;color:#26215C;line-height:1.5;text-align:center;margin-bottom:1.4rem;}
+.likert-btns{display:flex;gap:8px;justify-content:center;}
+.lbtn{flex:1;max-width:88px;padding:11px 4px;border-radius:14px;border:2px solid #E0DDFF;background:#fff;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:5px;transition:all 0.15s;}
+.lbtn:hover{border-color:#AFA9EC;background:#F5F4FF;}
+.dot{width:17px;height:17px;border-radius:50%;border:2px solid #ccc;background:#fff;display:flex;align-items:center;justify-content:center;transition:all 0.15s;}
+.dot svg{opacity:0;}
+.lbtn.sel .dot svg{opacity:1;}
+.lico{font-size:19px;line-height:1;}
+.ltxt{font-size:10px;color:#888;text-align:center;line-height:1.3;}
+.likert-labels{display:flex;justify-content:space-between;padding:0 2px;margin-top:8px;}
+.llab{font-size:10px;}
+.lbtn-s1.sel{border-color:#E24B4A;background:#FCEBEB;} .lbtn-s1.sel .dot{border-color:#E24B4A;background:#E24B4A;} .lbtn-s1.sel .ltxt{color:#A32D2D;}
+.lbtn-s2.sel{border-color:#EF9F27;background:#FAEEDA;} .lbtn-s2.sel .dot{border-color:#EF9F27;background:#EF9F27;} .lbtn-s2.sel .ltxt{color:#854F0B;}
+.lbtn-s3.sel{border-color:#888780;background:#F1EFE8;} .lbtn-s3.sel .dot{border-color:#888780;background:#888780;} .lbtn-s3.sel .ltxt{color:#444441;}
+.lbtn-s4.sel{border-color:#1D9E75;background:#E1F5EE;} .lbtn-s4.sel .dot{border-color:#1D9E75;background:#1D9E75;} .lbtn-s4.sel .ltxt{color:#0F6E56;}
+.lbtn-s5.sel{border-color:#7F77DD;background:#EEEDFE;} .lbtn-s5.sel .dot{border-color:#7F77DD;background:#7F77DD;} .lbtn-s5.sel .ltxt{color:#534AB7;}
+.nav{display:flex;justify-content:space-between;align-items:center;margin-top:4px;}
+.btnb{font-size:13px;color:#534AB7;background:none;border:none;cursor:pointer;padding:6px 0;}
+.btnn{font-size:14px;font-weight:600;color:#fff;border:none;border-radius:12px;padding:11px 26px;cursor:pointer;transition:opacity 0.15s,transform 0.1s;}
+.btnn:disabled{opacity:0.3;cursor:not-allowed;}
+.btnn:not(:disabled):hover{opacity:0.85;}
+.btnn:not(:disabled):active{transform:scale(0.97);}
+.rpage{border-radius:24px;padding:1.75rem 1.5rem;border:2px solid;}
+.confrow{font-size:20px;letter-spacing:5px;text-align:center;margin-bottom:8px;}
+.code-badge{display:inline-block;font-size:28px;font-weight:700;letter-spacing:6px;border-radius:16px;padding:10px 24px;margin-bottom:8px;border:3px solid;}
+.rare-badge{display:inline-block;font-size:12px;font-weight:600;border-radius:20px;padding:4px 14px;margin-bottom:8px;border:2px solid;}
+.rtitle{font-size:22px;font-weight:700;line-height:1.3;margin-bottom:4px;text-align:center;}
+.rind{display:inline-block;font-size:13px;border-radius:20px;padding:5px 16px;margin-bottom:12px;font-weight:600;}
+.sbox{border-radius:14px;padding:12px 14px;margin-bottom:10px;border:1.5px solid;}
+.sttl{font-size:11px;font-weight:700;letter-spacing:0.06em;margin-bottom:7px;}
+.sdesc{font-size:14px;line-height:1.75;}
+.pills{display:flex;flex-wrap:wrap;gap:6px;}
+.pill{font-size:12px;border-radius:20px;padding:4px 12px;font-weight:600;border:2px solid;}
+.famous-box{text-align:center;padding:8px;}
+.famous-main{font-size:15px;font-weight:700;margin-bottom:3px;}
+.compat-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;}
+.compat-card{border-radius:14px;padding:11px;border:2px solid;text-align:center;}
+.compat-name{font-size:12px;font-weight:700;margin-bottom:3px;}
+.compat-desc{font-size:11px;line-height:1.4;}
+.advice-txt{font-size:14px;line-height:1.65;font-style:italic;text-align:center;color:#fff;padding:8px;}
+.share-card{border-radius:20px;padding:1.25rem;border:3px solid;text-align:center;}
+.share-facts{display:flex;justify-content:center;gap:14px;margin:8px 0;}
+.share-fact{font-size:11px;text-align:center;}
+.share-fact-num{font-size:16px;font-weight:700;display:block;}
+.share-btns{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:10px;}
+.share-btn{font-size:13px;font-weight:600;border-radius:10px;padding:9px 16px;cursor:pointer;border:2px solid;transition:opacity 0.15s;background:#fff;}
+.share-btn:hover{opacity:0.8;}
+.retry-btn{margin-top:12px;width:100%;font-size:14px;font-weight:600;border-radius:12px;padding:11px 0;cursor:pointer;border:2px solid;background:#fff;transition:opacity 0.15s;}
+.retry-btn:hover{opacity:0.8;}
+.cta-box{border-radius:20px;padding:1.4rem;margin-top:12px;text-align:center;background:#26215C;border:2px solid #534AB7;}
+.cta-title{font-size:15px;font-weight:700;color:#fff;margin-bottom:5px;}
+.cta-sub{font-size:12px;color:#AFA9EC;margin-bottom:12px;line-height:1.6;}
+.cta-grade{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;}
+.cta-btn{display:block;font-size:13px;font-weight:600;color:#26215C;background:#CECBF6;border:none;border-radius:12px;padding:11px 18px;cursor:pointer;text-decoration:none;transition:opacity 0.15s;min-width:130px;}
+.cta-btn:hover{opacity:0.85;}
+.cta-grade-label{font-size:10px;color:#534AB7;display:block;margin-bottom:2px;}
+.illust-wrap{display:flex;justify-content:center;margin:8px 0 4px;}
+.axis-bars{display:flex;flex-direction:column;gap:8px;margin-bottom:2px;}
+.axis-bar-row{display:flex;align-items:center;gap:8px;}
+.axis-bar-label{font-size:11px;font-weight:700;width:16px;text-align:center;flex-shrink:0;}
+.axis-bar-track{flex:1;height:8px;border-radius:4px;overflow:hidden;background:#e8e6f0;}
+.axis-bar-fill{height:100%;border-radius:4px;transition:width 0.6s ease;}
+.axis-bar-r{font-size:10px;width:28px;text-align:right;flex-shrink:0;}
+</style>
+</head>
+<body>
+<div class="w">
+<div class="hdr">
+  <div style="font-size:42px;margin-bottom:8px;">🎯</div>
+  <div class="hbadge">就活キャリア診断 — LABS型</div>
+  <h1 class="htitle">あなたの「仕事タイプ」<br>4軸16パターンで解析</h1>
+  <p class="hsub">20問 × 5段階 × 16タイプ診断</p>
+  <div class="axis-row">
+    <span class="axis-pill" style="color:#534AB7;border-color:#AFA9EC;background:#EEEDFE;">L / I　論理 vs 直感</span>
+    <span class="axis-pill" style="color:#993556;border-color:#ED93B1;background:#FBEAF0;">A / T　行動 vs 熟考</span>
+    <span class="axis-pill" style="color:#0F6E56;border-color:#5DCAA5;background:#E1F5EE;">S / D　社交 vs 単独</span>
+    <span class="axis-pill" style="color:#854F0B;border-color:#EF9F27;background:#FAEEDA;">G / B　成長 vs 安定</span>
+  </div>
+</div>
+<div id="main"></div>
+</div>
+<script>
+const LICO=['😑','🤔','😐','🙂','😄'];
+const LSHORT=['全く違う','やや違う','どちらでも','やや当てはまる','当てはまる'];
+const SECS=[
+  {name:'L / I　論理 vs 直感',color:'#7F77DD',bg:'#EEEDFE'},
+  {name:'A / T　行動 vs 熟考',color:'#D4537E',bg:'#FBEAF0'},
+  {name:'S / D　社交 vs 単独',color:'#1D9E75',bg:'#E1F5EE'},
+  {name:'G / B　成長 vs 安定',color:'#BA7517',bg:'#FAEEDA'},
+];
+const QS=[
+  {sec:0,q:'データや数字を根拠に判断することが多い',axis:'L'},
+  {sec:0,q:'直感や感覚を信じて決断することが多い',axis:'I'},
+  {sec:0,q:'「なんとなく」より「なぜなら」を重視する',axis:'L'},
+  {sec:0,q:'新しいアイデアや可能性を考えるのが好きだ',axis:'I'},
+  {sec:0,q:'一つの問題を深く論理的に分析することが得意だ',axis:'L'},
+  {sec:1,q:'考えるより先に動いてしまうことが多い',axis:'A'},
+  {sec:1,q:'チームをまとめてリードするのが自然にできる',axis:'A'},
+  {sec:1,q:'行動する前にじっくり計画を立てたい',axis:'T'},
+  {sec:1,q:'目標を決めたら迷わず突き進める',axis:'A'},
+  {sec:1,q:'物事を始める前にリスクを洗い出したい',axis:'T'},
+  {sec:2,q:'初対面の人でも積極的に話しかけられる',axis:'S'},
+  {sec:2,q:'大人数よりも少人数・一対一の方が落ち着く',axis:'D'},
+  {sec:2,q:'人脈を広げることが好きだし得意だ',axis:'S'},
+  {sec:2,q:'一人で黙々と集中できる環境が理想だ',axis:'D'},
+  {sec:2,q:'会議やイベントより個室での作業が捗る',axis:'D'},
+  {sec:3,q:'現状維持より常に成長・挑戦を求める',axis:'G'},
+  {sec:3,q:'安定した環境でじっくり実力を積みたい',axis:'B'},
+  {sec:3,q:'将来は自分でビジネスを起こすか近いことをしたい',axis:'G'},
+  {sec:3,q:'収入や雇用の安定は就活での重要な判断軸だ',axis:'B'},
+  {sec:3,q:'スピードと変化に富んだ環境でこそ輝ける',axis:'G'},
+];
+const TYPES={
+  LASG:{code:'LASG',name:'戦略指揮官',sub:'The Commander',col:'#FAC775',bg:'#FEF3E2',bd:'#EF9F27',tc:'#412402',ic:'#633806',rare:5,rareName:'超レア',rareStars:'⭐⭐⭐⭐',illust:'commander',desc:'論理×行動×社交×成長の完全攻撃型。目標設定からチームを動かす実行まで一人でこなせる。就活界のラスボス的存在。',famous:'孫正義 / イーロン・マスク',keyword:'#リーダー #カリスマ #全方位最強',advice:'孤独になりがち。チームへの感謝を忘れずに。',jobs:['経営企画','コンサルタント','事業開発','総合商社','スタートアップ創業'],corps:'外資コンサル・メガベンチャー・急成長スタートアップ',compat:{best:'TADB',bestDesc:'熟考型の参謀と最強コンビ。',worst:'TDDB',worstDesc:'どちらも我が強くて方向性が合わない。'}},
+  LASB:{code:'LASB',name:'カリスマ営業師',sub:'The Charmer',col:'#ED93B1',bg:'#FBEAF0',bd:'#D4537E',tc:'#4B1528',ic:'#72243E',rare:7,rareName:'レア',rareStars:'⭐⭐⭐',illust:'charmer',desc:'論理的に話して人を巻き込み、安定した環境で成果を出し続けるタイプ。営業・渉外・広報で無双できる。',famous:'前田裕二 / 田中みな実',keyword:'#営業最強 #コミュ力 #信頼構築',advice:'感情ドリブンになりすぎず、データも味方にして。',jobs:['営業・法人','PR・広報','ブランドマネージャー','キャリアアドバイザー','渉外担当'],corps:'消費財・D2C・メディア系企業',compat:{best:'LIDG',bestDesc:'クリエイティブ×論理で最強プレゼン。',worst:'TDDB',worstDesc:'静かすぎて温度差が激しい。'}},
+  LADG:{code:'LADG',name:'天才ハッカー',sub:'The Architect',col:'#85B7EB',bg:'#E6F1FB',bd:'#378ADD',tc:'#042C53',ic:'#0C447C',rare:6,rareName:'超レア',rareStars:'⭐⭐⭐⭐',illust:'hacker',desc:'論理×行動×単独×成長。一人でバリバリ動いてシステムや仕組みを構築するタイプ。エンジニア・アナリスト系の最強形態。',famous:'落合陽一 / 川上量生',keyword:'#技術者 #プロダクト #一匹狼最強',advice:'人に伝える練習をすると爆発的に成果が上がる。',jobs:['エンジニア','データサイエンティスト','プロダクトマネージャー','アーキテクト','研究開発'],corps:'テック系スタートアップ・外資IT・R&D部門',compat:{best:'TASG',bestDesc:'実行力×社交力で最速チーム完成。',worst:'ISDB',worstDesc:'どちらも一人で動きすぎて連携できない。'}},
+  LADB:{code:'LADB',name:'孤高の分析官',sub:'The Analyst',col:'#AFA9EC',bg:'#EEEDFE',bd:'#7F77DD',tc:'#26215C',ic:'#3C3489',rare:9,rareName:'レア',rareStars:'⭐⭐⭐',illust:'analyst',desc:'論理×行動×単独×安定。データを武器に黙々と成果を出すスペシャリスト。コンサルや金融で職人的なポジションを確立するタイプ。',famous:'安宅和人 / ウォーレン・バフェット',keyword:'#分析力 #職人 #データ最強',advice:'アウトプットを積極的に外に出すと評価が跳ね上がる。',jobs:['金融アナリスト','経営戦略','シンクタンク','UXリサーチ','マーケティング分析'],corps:'外資金融・コンサル・データドリブン企業',compat:{best:'TASG',bestDesc:'あなたの分析を動かしてくれるパートナー。',worst:'IASG',worstDesc:'直感型とは判断基準が根本的に合わない。'}},
+  TASG:{code:'TASG',name:'天才プロデューサー',sub:'The Producer',col:'#5DCAA5',bg:'#E1F5EE',bd:'#1D9E75',tc:'#04342C',ic:'#085041',rare:7,rareName:'レア',rareStars:'⭐⭐⭐',illust:'producer',desc:'直感×行動×社交×成長。アイデアを人を巻き込んで形にするエネルギーの塊。広告・エンタメ・スタートアップで輝く。',famous:'箕輪厚介 / 秋元康',keyword:'#エンタメ #企画力 #人を動かす',advice:'熱量を持続させる仕組みを作ることが長期成功の鍵。',jobs:['コンテンツプロデューサー','広告プランナー','SNSマーケター','イベントプロデューサー','スタートアップ全般'],corps:'広告代理店・エンタメ・メディア系',compat:{best:'LADB',bestDesc:'分析力が加わって企画の精度が爆上がり。',worst:'TDDB',worstDesc:'熟考型とは決断スピードが合わない。'}},
+  TASB:{code:'TASB',name:'人情派リーダー',sub:'The Connector',col:'#97C459',bg:'#EAF3DE',bd:'#639922',tc:'#173404',ic:'#27500A',rare:10,rareName:'レア',rareStars:'⭐⭐⭐',illust:'connector',desc:'直感×行動×社交×安定。人を大切にしながら組織をまとめる。HR・教育・福祉など「人のための仕事」で本領発揮。',famous:'前田裕二 / オプラ・ウィンフリー',keyword:'#人情 #チームビルダー #愛される',advice:'自分の感情を後回しにしすぎず、セルフケアも忘れずに。',jobs:['人事・採用','教育関係','NPO・社会起業','キャリアアドバイザー','ブライダル'],corps:'HR系・教育・地域スタートアップ・NPO',compat:{best:'LADB',bestDesc:'論理とハートの最強補完コンビ。',worst:'LDDB',worstDesc:'単独型とは関わり方の温度差が大きい。'}},
+  TADG:{code:'TADG',name:'クリエイティブ革命家',sub:'The Visionary',col:'#EF9F27',bg:'#FAEEDA',bd:'#BA7517',tc:'#412402',ic:'#633806',rare:6,rareName:'超レア',rareStars:'⭐⭐⭐⭐',illust:'visionary',desc:'直感×行動×単独×成長。孤独にアイデアを生み出し世界を変えようとする。クリエイター・起業家・アーティスト系の本命タイプ。',famous:'スティーブ・ジョブズ / 堀江貴文',keyword:'#天才肌 #革命 #一人で世界を変える',advice:'「伝える」練習をすると、あなたのビジョンが世界に届く。',jobs:['起業家・創業者','クリエイティブディレクター','アーティスト','UXデザイナー','映像ディレクター'],corps:'スタートアップ・クリエイティブ系・フリーランス',compat:{best:'TASG',bestDesc:'あなたのビジョンを広めてくれるパートナー。',worst:'LADB',worstDesc:'論理派とはスピード感が合わない。'}},
+  TADB:{code:'TADB',name:'職人クリエイター',sub:'The Craftsman',col:'#F09595',bg:'#FCEBEB',bd:'#E24B4A',tc:'#501313',ic:'#791F1F',rare:8,rareName:'レア',rareStars:'⭐⭐⭐',illust:'craftsman',desc:'直感×行動×単独×安定。自分のペースでひたすら作品・成果物を磨き続けるタイプ。ライター・デザイナー・エンジニアで職人的なキャリアを築く。',famous:'宮崎駿 / 糸井重里',keyword:'#職人 #こだわり #独自の世界観',advice:'作品を外に出す勇気を持つと、一気にキャリアが開ける。',jobs:['ライター・エディター','グラフィックデザイナー','映像制作','Webデザイナー','ゲームクリエイター'],corps:'制作・デザイン系・クリエイティブエージェンシー',compat:{best:'TASG',bestDesc:'あなたの作品を世に届けてくれる相棒。',worst:'LASG',worstDesc:'指示が多いリーダーとは合わない。'}},
+  LDSG:{code:'LDSG',name:'知性派ファシリテーター',sub:'The Diplomat',col:'#CECBF6',bg:'#EEEDFE',bd:'#7F77DD',tc:'#26215C',ic:'#534AB7',rare:8,rareName:'レア',rareStars:'⭐⭐⭐',illust:'diplomat',desc:'論理×熟考×社交×成長。場を整理しながら人をまとめ、組織を前に進める。コンサル・PM・人事企画などで真価を発揮。',famous:'竹中平蔵 / マッキンゼー出身者',keyword:'#ファシリテーター #論理的 #場の整理',advice:'「決断する力」を意識的に鍛えると次のステージへ。',jobs:['プロジェクトマネージャー','経営企画','組織コンサルタント','人事企画','政策立案'],corps:'コンサルファーム・大企業の企画部門・行政',compat:{best:'TADG',bestDesc:'ビジョンを現実に落とし込む最強コンビ。',worst:'TADB',worstDesc:'職人タイプとは目標設定がかみ合わない。'}},
+  LDSB:{code:'LDSB',name:'信頼の参謀',sub:'The Strategist',col:'#9FE1CB',bg:'#E1F5EE',bd:'#1D9E75',tc:'#04342C',ic:'#085041',rare:10,rareName:'レア',rareStars:'⭐⭐⭐',illust:'strategist',desc:'論理×熟考×社交×安定。組織の縁の下の力持ち。リーダーを支えながら長期的に信頼を積み上げるタイプ。大企業・公共系で輝く。',famous:'渋沢栄一 / CFO・COOタイプ',keyword:'#参謀 #縁の下 #長期信頼',advice:'自分の意見をもっと前に出すと、より大きな影響力を持てる。',jobs:['経営企画・CFO補佐','政策・行政','金融機関','コンサルタント','社内SE'],corps:'大企業・金融機関・官公庁・インフラ系',compat:{best:'LASG',bestDesc:'リーダーを論理で支える最強参謀コンビ。',worst:'TADG',worstDesc:'革命家タイプとは安定志向が合わない。'}},
+  LDDG:{code:'LDDG',name:'孤高の研究者',sub:'The Scholar',col:'#B5D4F4',bg:'#EBF4FD',bd:'#85B7EB',tc:'#042C53',ic:'#0C447C',rare:5,rareName:'超レア',rareStars:'⭐⭐⭐⭐',illust:'scholar',desc:'論理×熟考×単独×成長。深く考え、一人で真実を追求する。研究・シンクタンク・エンジニアリングで「この人しかいない」ポジションを確立。',famous:'ノーベル賞受賞者タイプ / 羽生善治',keyword:'#研究者気質 #深掘り #唯一無二',advice:'知識を「伝える」ことで社会的価値が10倍になる。',jobs:['研究職','シンクタンク研究員','データサイエンティスト','学術・大学院','アーキテクト'],corps:'研究機関・大企業R&D・シンクタンク・アカデミア',compat:{best:'TASG',bestDesc:'あなたの研究を世界に広めてくれる相棒。',worst:'LASG',worstDesc:'行動主義タイプとは思考速度が合わない。'}},
+  LDDB:{code:'LDDB',name:'堅実な専門家',sub:'The Expert',col:'#C0DD97',bg:'#EAF3DE',bd:'#97C459',tc:'#173404',ic:'#27500A',rare:9,rareName:'レア',rareStars:'⭐⭐⭐',illust:'expert',desc:'論理×熟考×単独×安定。自分の専門領域で着実に実績を積み上げるタイプ。会計士・弁護士・エンジニアなど資格・専門職系で最強。',famous:'公認会計士・税理士タイプ / 棋士',keyword:'#専門職 #堅実 #資格最強',advice:'専門性の外にも一つ「顔の見える強み」を作ると差別化できる。',jobs:['会計士・税理士','弁護士・司法書士','エンジニア（専門特化）','薬剤師・医師','アクチュアリー'],corps:'専門職事務所・大企業の専門部門・医療機関',compat:{best:'LASG',bestDesc:'あなたの専門をビジネスに変えてくれる相棒。',worst:'TASG',worstDesc:'直感型とは判断軸が根本的に違う。'}},
+  IDSG:{code:'IDSG',name:'カリスマ起業家',sub:'The Entrepreneur',col:'#F0997B',bg:'#FAECE7',bd:'#D85A30',tc:'#4A1B0C',ic:'#712B13',rare:4,rareName:'激レア',rareStars:'⭐⭐⭐⭐⭐',illust:'entrepreneur',desc:'直感×熟考×社交×成長。人を集め、タイミングを読み、一気に動くカリスマ起業家タイプ。最も少ない激レアタイプ。',famous:'ジェフ・ベゾス / 三木谷浩史',keyword:'#起業家 #カリスマ #激レア',advice:'「直感」を「データ」で補うと失敗確率が劇的に下がる。',jobs:['起業家・創業者','ベンチャーキャピタリスト','事業開発','新規事業責任者','投資家'],corps:'スタートアップ・VC・CVC・大企業の新規事業部門',compat:{best:'LADB',bestDesc:'分析力で直感を補ってくれる最高の参謀。',worst:'LDDB',worstDesc:'研究者タイプとは行動スピードが合わない。'}},
+  IDSB:{code:'IDSB',name:'温かいリーダー',sub:'The Mentor',col:'#ED93B1',bg:'#FBEAF0',bd:'#D4537E',tc:'#4B1528',ic:'#72243E',rare:8,rareName:'レア',rareStars:'⭐⭐⭐',illust:'mentor',desc:'直感×熟考×社交×安定。人の可能性を信じて育てることに喜びを感じる。教育・HR・コーチングで「この人についていきたい」と思われるタイプ。',famous:'池上彰 / オバマ元大統領',keyword:'#メンター #育成 #人を伸ばす',advice:'自分自身の成長も大切に。人のためだけでなく自分のためにも。',jobs:['教師・教育者','HRBPパートナー','キャリアコーチ','コミュニティマネージャー','NPOリーダー'],corps:'教育系・HR系・NPO・官公庁',compat:{best:'LADG',bestDesc:'天才の才能を社会につなぐ最強コンビ。',worst:'LDDG',worstDesc:'孤高の研究者とは関わり方が合わない。'}},
+  IDDG:{code:'IDDG',name:'天才クリエイター',sub:'The Artist',col:'#D4537E',bg:'#FBEAF0',bd:'#ED93B1',tc:'#4B1528',ic:'#993556',rare:7,rareName:'レア',rareStars:'⭐⭐⭐',illust:'artist',desc:'直感×熟考×単独×成長。自分の世界観を深く掘り下げ、唯一無二の作品を作るアーティスト気質。SNSクリエイター・小説家・映像作家で輝く。',famous:'村上春樹 / 米津玄師',keyword:'#アーティスト #唯一無二 #世界観',advice:'作品を世に出す勇気を持て。あなたにしかできないことがある。',jobs:['小説家・脚本家','映像作家','ミュージシャン','SNSクリエイター','ゲームデザイナー'],corps:'エンタメ・出版・映像制作・インディペンデント',compat:{best:'TASB',bestDesc:'あなたの作品を届けてくれる最強の相棒。',worst:'LASG',worstDesc:'指揮官タイプの管理スタイルが苦手。'}},
+  IDDB:{code:'IDDB',name:'静かなる賢者',sub:'The Sage',col:'#888780',bg:'#F1EFE8',bd:'#B4B2A9',tc:'#2C2C2A',ic:'#444441',rare:6,rareName:'超レア',rareStars:'⭐⭐⭐⭐',illust:'sage',desc:'直感×熟考×単独×安定。静かに深く考え、本質をつかむ。表に出るより縁の下で圧倒的な知恵を発揮するタイプ。',famous:'糸井重里 / 老子',keyword:'#賢者 #本質 #静かな影響力',advice:'あなたの言葉には力がある。もっと発信してほしい。',jobs:['ライター・エッセイスト','UXリサーチャー','コピーライター','哲学・倫理研究','社会起業家'],corps:'出版・シンクタンク・NPO・クリエイティブ系',compat:{best:'TASG',bestDesc:'あなたの洞察を世界に届けてくれる相棒。',worst:'LASG',worstDesc:'行動力タイプとはペースが合わない。'}},
+};
+
+const ILLUST_SVG={
+  commander:`<svg viewBox="0 0 120 120" width="110" height="110" xmlns="http://www.w3.org/2000/svg"><circle cx="60" cy="60" r="54" fill="#FEF3E2" stroke="#FAC775" stroke-width="3"/><ellipse cx="60" cy="75" rx="28" ry="18" fill="#FAC775"/><circle cx="60" cy="48" r="20" fill="#fff" stroke="#FAC775" stroke-width="2"/><circle cx="53" cy="46" r="3" fill="#412402"/><circle cx="67" cy="46" r="3" fill="#412402"/><path d="M52 56 Q60 62 68 56" stroke="#412402" stroke-width="2" fill="none" stroke-linecap="round"/><rect x="44" y="28" width="32" height="8" rx="4" fill="#FAC775" stroke="#EF9F27" stroke-width="1.5"/><line x1="60" y1="28" x2="60" y2="22" stroke="#EF9F27" stroke-width="2"/><polygon points="60,16 56,22 64,22" fill="#EF9F27"/><rect x="32" y="70" width="14" height="20" rx="4" fill="#EF9F27"/><rect x="74" y="70" width="14" height="20" rx="4" fill="#EF9F27"/></svg>`,
+  charmer:`<svg viewBox="0 0 120 120" width="110" height="110" xmlns="http://www.w3.org/2000/svg"><circle cx="60" cy="60" r="54" fill="#FBEAF0" stroke="#ED93B1" stroke-width="3"/><ellipse cx="60" cy="76" rx="26" ry="17" fill="#ED93B1"/><circle cx="60" cy="48" r="20" fill="#fff" stroke="#ED93B1" stroke-width="2"/><circle cx="53" cy="46" r="3" fill="#4B1528"/><circle cx="67" cy="46" r="3" fill="#4B1528"/><path d="M52 56 Q60 64 68 56" stroke="#4B1528" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M40 36 Q48 28 60 30 Q72 28 80 36" stroke="#ED93B1" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="86" cy="38" r="5" fill="#FAC775"/><circle cx="34" cy="38" r="5" fill="#FAC775"/></svg>`,
+  hacker:`<svg viewBox="0 0 120 120" width="110" height="110" xmlns="http://www.w3.org/2000/svg"><circle cx="60" cy="60" r="54" fill="#E6F1FB" stroke="#85B7EB" stroke-width="3"/><ellipse cx="60" cy="76" rx="26" ry="17" fill="#85B7EB"/><circle cx="60" cy="48" r="20" fill="#fff" stroke="#85B7EB" stroke-width="2"/><rect x="51" y="43" width="8" height="5" rx="1" fill="#042C53"/><rect x="61" y="43" width="8" height="5" rx="1" fill="#042C53"/><path d="M53 56 Q60 60 67 56" stroke="#042C53" stroke-width="2" fill="none" stroke-linecap="round"/><rect x="30" y="62" width="60" height="32" rx="6" fill="#042C53"/><text x="60" y="80" font-size="9" fill="#5DCAA5" text-anchor="middle" font-family="monospace">&lt;/code&gt;</text><text x="60" y="90" font-size="7" fill="#85B7EB" text-anchor="middle" font-family="monospace">01001011</text></svg>`,
+  analyst:`<svg viewBox="0 0 120 120" width="110" height="110" xmlns="http://www.w3.org/2000/svg"><circle cx="60" cy="60" r="54" fill="#EEEDFE" stroke="#AFA9EC" stroke-width="3"/><ellipse cx="60" cy="76" rx="26" ry="17" fill="#AFA9EC"/><circle cx="60" cy="46" r="20" fill="#fff" stroke="#AFA9EC" stroke-width="2"/><ellipse cx="53" cy="44" rx="5" ry="4" fill="none" stroke="#26215C" stroke-width="2"/><ellipse cx="67" cy="44" rx="5" ry="4" fill="none" stroke="#26215C" stroke-width="2"/><line x1="58" y1="44" x2="62" y2="44" stroke="#26215C" stroke-width="1.5"/><circle cx="53" cy="44" r="2" fill="#26215C"/><circle cx="67" cy="44" r="2" fill="#26215C"/><path d="M53 54 Q60 58 67 54" stroke="#26215C" stroke-width="2" fill="none" stroke-linecap="round"/><rect x="30" y="64" width="60" height="28" rx="4" fill="#EEEDFE" stroke="#AFA9EC" stroke-width="1.5"/><line x1="36" y1="82" x2="36" y2="72" stroke="#7F77DD" stroke-width="3" stroke-linecap="round"/><line x1="44" y1="82" x2="44" y2="74" stroke="#7F77DD" stroke-width="3" stroke-linecap="round"/><line x1="52" y1="82" x2="52" y2="68" stroke="#7F77DD" stroke-width="3" stroke-linecap="round"/><line x1="60" y1="82" x2="60" y2="76" stroke="#AFA9EC" stroke-width="3" stroke-linecap="round"/><line x1="68" y1="82" x2="68" y2="70" stroke="#7F77DD" stroke-width="3" stroke-linecap="round"/><line x1="76" y1="82" x2="76" y2="73" stroke="#AFA9EC" stroke-width="3" stroke-linecap="round"/><line x1="84" y1="82" x2="84" y2="67" stroke="#7F77DD" stroke-width="3" stroke-linecap="round"/></svg>`,
+  producer:`<svg viewBox="0 0 120 120" width="110" height="110" xmlns="http://www.w3.org/2000/svg"><circle cx="60" cy="60" r="54" fill="#E1F5EE" stroke="#5DCAA5" stroke-width="3"/><ellipse cx="60" cy="76" rx="26" ry="17" fill="#5DCAA5"/><circle cx="60" cy="46" r="20" fill="#fff" stroke="#5DCAA5" stroke-width="2"/><circle cx="53" cy="44" r="3" fill="#04342C"/><circle cx="67" cy="44" r="3" fill="#04342C"/><path d="M51 54 Q60 62 69 54" stroke="#04342C" stroke-width="2" fill="none" stroke-linecap="round"/><circle cx="28" cy="44" r="8" fill="#FAC775" stroke="#EF9F27" stroke-width="1.5"/><circle cx="92" cy="44" r="8" fill="#ED93B1" stroke="#D4537E" stroke-width="1.5"/><circle cx="28" cy="72" r="8" fill="#85B7EB" stroke="#378ADD" stroke-width="1.5"/><circle cx="92" cy="72" r="8" fill="#97C459" stroke="#639922" stroke-width="1.5"/></svg>`,
+  connector:`<svg viewBox="0 0 120 120" width="110" height="110" xmlns="http://www.w3.org/2000/svg"><circle cx="60" cy="60" r="54" fill="#EAF3DE" stroke="#97C459" stroke-width="3"/><circle cx="60" cy="52" r="18" fill="#fff" stroke="#97C459" stroke-width="2"/><circle cx="53" cy="50" r="3" fill="#173404"/><circle cx="67" cy="50" r="3" fill="#173404"/><path d="M52 59 Q60 65 68 59" stroke="#173404" stroke-width="2" fill="none" stroke-linecap="round"/><circle cx="28" cy="75" r="12" fill="#97C459" stroke="#639922" stroke-width="2"/><circle cx="92" cy="75" r="12" fill="#5DCAA5" stroke="#1D9E75" stroke-width="2"/><circle cx="60" cy="88" r="12" fill="#C0DD97" stroke="#97C459" stroke-width="2"/><line x1="40" y1="75" x2="48" y2="64" stroke="#639922" stroke-width="2"/><line x1="80" y1="75" x2="72" y2="64" stroke="#639922" stroke-width="2"/><line x1="60" y1="76" x2="60" y2="70" stroke="#639922" stroke-width="2"/></svg>`,
+  visionary:`<svg viewBox="0 0 120 120" width="110" height="110" xmlns="http://www.w3.org/2000/svg"><circle cx="60" cy="60" r="54" fill="#FAEEDA" stroke="#EF9F27" stroke-width="3"/><ellipse cx="60" cy="76" rx="26" ry="17" fill="#EF9F27"/><circle cx="60" cy="46" r="20" fill="#fff" stroke="#EF9F27" stroke-width="2"/><circle cx="53" cy="44" r="3" fill="#412402"/><circle cx="67" cy="44" r="3" fill="#412402"/><path d="M51 54 Q60 62 69 54" stroke="#412402" stroke-width="2" fill="none" stroke-linecap="round"/><polygon points="60,8 63,18 74,18 65,24 68,35 60,28 52,35 55,24 46,18 57,18" fill="#FAC775" stroke="#EF9F27" stroke-width="1"/><circle cx="95" cy="25" r="6" fill="#FAC775" stroke="#EF9F27" stroke-width="1"/><circle cx="25" cy="35" r="4" fill="#FAC775" stroke="#EF9F27" stroke-width="1"/></svg>`,
+  craftsman:`<svg viewBox="0 0 120 120" width="110" height="110" xmlns="http://www.w3.org/2000/svg"><circle cx="60" cy="60" r="54" fill="#FCEBEB" stroke="#F09595" stroke-width="3"/><ellipse cx="60" cy="76" rx="26" ry="17" fill="#F09595"/><circle cx="60" cy="46" r="20" fill="#fff" stroke="#F09595" stroke-width="2"/><circle cx="53" cy="44" r="3" fill="#501313"/><circle cx="67" cy="44" r="3" fill="#501313"/><path d="M53 54 Q60 59 67 54" stroke="#501313" stroke-width="2" fill="none" stroke-linecap="round"/><rect x="28" y="64" width="24" height="28" rx="3" fill="#fff" stroke="#F09595" stroke-width="1.5"/><line x1="33" y1="70" x2="47" y2="70" stroke="#F09595" stroke-width="1.5"/><line x1="33" y1="75" x2="47" y2="75" stroke="#F09595" stroke-width="1.5"/><line x1="33" y1="80" x2="42" y2="80" stroke="#F09595" stroke-width="1.5"/><circle cx="83" cy="72" r="14" fill="#FAC775" stroke="#EF9F27" stroke-width="2"/><line x1="83" y1="62" x2="83" y2="58" stroke="#EF9F27" stroke-width="2"/><line x1="93" y1="72" x2="97" y2="72" stroke="#EF9F27" stroke-width="2"/></svg>`,
+  diplomat:`<svg viewBox="0 0 120 120" width="110" height="110" xmlns="http://www.w3.org/2000/svg"><circle cx="60" cy="60" r="54" fill="#EEEDFE" stroke="#CECBF6" stroke-width="3"/><ellipse cx="60" cy="76" rx="26" ry="17" fill="#CECBF6"/><circle cx="60" cy="46" r="20" fill="#fff" stroke="#CECBF6" stroke-width="2"/><ellipse cx="53" cy="44" rx="4" ry="3" fill="none" stroke="#26215C" stroke-width="1.5"/><ellipse cx="67" cy="44" rx="4" ry="3" fill="none" stroke="#26215C" stroke-width="1.5"/><circle cx="53" cy="44" r="1.5" fill="#26215C"/><circle cx="67" cy="44" r="1.5" fill="#26215C"/><path d="M53 54 Q60 59 67 54" stroke="#26215C" stroke-width="2" fill="none" stroke-linecap="round"/><rect x="30" y="65" width="60" height="26" rx="4" fill="#EEEDFE" stroke="#AFA9EC" stroke-width="1.5"/><circle cx="43" cy="74" r="5" fill="#7F77DD"/><circle cx="60" cy="74" r="5" fill="#AFA9EC"/><circle cx="77" cy="74" r="5" fill="#7F77DD"/><line x1="48" y1="74" x2="55" y2="74" stroke="#534AB7" stroke-width="1.5"/><line x1="65" y1="74" x2="72" y2="74" stroke="#534AB7" stroke-width="1.5"/></svg>`,
+  strategist:`<svg viewBox="0 0 120 120" width="110" height="110" xmlns="http://www.w3.org/2000/svg"><circle cx="60" cy="60" r="54" fill="#E1F5EE" stroke="#9FE1CB" stroke-width="3"/><ellipse cx="60" cy="76" rx="26" ry="17" fill="#9FE1CB"/><circle cx="60" cy="46" r="20" fill="#fff" stroke="#9FE1CB" stroke-width="2"/><circle cx="53" cy="44" r="3" fill="#04342C"/><circle cx="67" cy="44" r="3" fill="#04342C"/><path d="M53 54 Q60 60 67 54" stroke="#04342C" stroke-width="2" fill="none" stroke-linecap="round"/><rect x="30" y="64" width="60" height="26" rx="4" fill="#fff" stroke="#9FE1CB" stroke-width="1.5"/><line x1="36" y1="74" x2="84" y2="74" stroke="#1D9E75" stroke-width="1"/><line x1="36" y1="80" x2="84" y2="80" stroke="#1D9E75" stroke-width="1"/><line x1="48" y1="66" x2="48" y2="88" stroke="#1D9E75" stroke-width="1"/><line x1="66" y1="66" x2="66" y2="88" stroke="#1D9E75" stroke-width="1"/><rect x="49" y="75" width="16" height="4" rx="1" fill="#5DCAA5"/></svg>`,
+  scholar:`<svg viewBox="0 0 120 120" width="110" height="110" xmlns="http://www.w3.org/2000/svg"><circle cx="60" cy="60" r="54" fill="#E6F1FB" stroke="#B5D4F4" stroke-width="3"/><ellipse cx="60" cy="76" rx="26" ry="17" fill="#B5D4F4"/><circle cx="60" cy="44" r="20" fill="#fff" stroke="#B5D4F4" stroke-width="2"/><ellipse cx="53" cy="42" rx="5" ry="4" fill="none" stroke="#042C53" stroke-width="2"/><ellipse cx="67" cy="42" rx="5" ry="4" fill="none" stroke="#042C53" stroke-width="2"/><line x1="58" y1="42" x2="62" y2="42" stroke="#042C53" stroke-width="1.5"/><circle cx="53" cy="42" r="2" fill="#042C53"/><circle cx="67" cy="42" r="2" fill="#042C53"/><path d="M54 52 Q60 56 66 52" stroke="#042C53" stroke-width="1.5" fill="none" stroke-linecap="round"/><rect x="72" y="26" width="22" height="28" rx="3" fill="#fff" stroke="#B5D4F4" stroke-width="1.5"/><line x1="76" y1="32" x2="90" y2="32" stroke="#85B7EB" stroke-width="1.5"/><line x1="76" y1="37" x2="90" y2="37" stroke="#85B7EB" stroke-width="1.5"/><line x1="76" y1="42" x2="84" y2="42" stroke="#85B7EB" stroke-width="1.5"/><rect x="26" y="30" width="18" height="24" rx="3" fill="#fff" stroke="#B5D4F4" stroke-width="1.5"/><line x1="30" y1="36" x2="40" y2="36" stroke="#85B7EB" stroke-width="1.5"/><line x1="30" y1="41" x2="40" y2="41" stroke="#85B7EB" stroke-width="1.5"/></svg>`,
+  expert:`<svg viewBox="0 0 120 120" width="110" height="110" xmlns="http://www.w3.org/2000/svg"><circle cx="60" cy="60" r="54" fill="#EAF3DE" stroke="#C0DD97" stroke-width="3"/><ellipse cx="60" cy="76" rx="26" ry="17" fill="#C0DD97"/><circle cx="60" cy="46" r="20" fill="#fff" stroke="#C0DD97" stroke-width="2"/><circle cx="53" cy="44" r="3" fill="#173404"/><circle cx="67" cy="44" r="3" fill="#173404"/><path d="M53 54 Q60 58 67 54" stroke="#173404" stroke-width="1.5" fill="none" stroke-linecap="round"/><polygon points="60,14 65,24 76,24 68,31 71,42 60,36 49,42 52,31 44,24 55,24" fill="#97C459" stroke="#639922" stroke-width="1"/><rect x="30" y="64" width="60" height="26" rx="4" fill="#fff" stroke="#C0DD97" stroke-width="1.5"/><text x="60" y="81" font-size="10" text-anchor="middle" fill="#27500A" font-weight="bold">EXPERT</text></svg>`,
+  entrepreneur:`<svg viewBox="0 0 120 120" width="110" height="110" xmlns="http://www.w3.org/2000/svg"><circle cx="60" cy="60" r="54" fill="#FAECE7" stroke="#F0997B" stroke-width="3"/><ellipse cx="60" cy="76" rx="26" ry="17" fill="#F0997B"/><circle cx="60" cy="46" r="20" fill="#fff" stroke="#F0997B" stroke-width="2"/><circle cx="53" cy="43" r="3" fill="#4A1B0C"/><circle cx="67" cy="43" r="3" fill="#4A1B0C"/><path d="M51 54 Q60 63 69 54" stroke="#4A1B0C" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M30 80 L45 55 L60 70 L75 45 L90 80 Z" fill="#F0997B" stroke="#D85A30" stroke-width="1.5"/><circle cx="75" cy="44" r="7" fill="#FAC775" stroke="#EF9F27" stroke-width="2"/></svg>`,
+  mentor:`<svg viewBox="0 0 120 120" width="110" height="110" xmlns="http://www.w3.org/2000/svg"><circle cx="60" cy="60" r="54" fill="#FBEAF0" stroke="#ED93B1" stroke-width="3"/><circle cx="60" cy="44" r="20" fill="#fff" stroke="#ED93B1" stroke-width="2"/><circle cx="53" cy="42" r="3" fill="#4B1528"/><circle cx="67" cy="42" r="3" fill="#4B1528"/><path d="M51 52 Q60 60 69 52" stroke="#4B1528" stroke-width="2" fill="none" stroke-linecap="round"/><circle cx="38" cy="78" r="14" fill="#FBEAF0" stroke="#ED93B1" stroke-width="2"/><circle cx="82" cy="78" r="14" fill="#FBEAF0" stroke="#ED93B1" stroke-width="2"/><circle cx="35" cy="76" r="2" fill="#4B1528"/><circle cx="41" cy="76" r="2" fill="#4B1528"/><path d="M34 82 Q38 86 42 82" stroke="#4B1528" stroke-width="1.5" fill="none" stroke-linecap="round"/><circle cx="79" cy="76" r="2" fill="#4B1528"/><circle cx="85" cy="76" r="2" fill="#4B1528"/><path d="M78 82 Q82 86 86 82" stroke="#4B1528" stroke-width="1.5" fill="none" stroke-linecap="round"/><line x1="52" y1="64" x2="38" y2="70" stroke="#ED93B1" stroke-width="2"/><line x1="68" y1="64" x2="82" y2="70" stroke="#ED93B1" stroke-width="2"/></svg>`,
+  artist:`<svg viewBox="0 0 120 120" width="110" height="110" xmlns="http://www.w3.org/2000/svg"><circle cx="60" cy="60" r="54" fill="#FBEAF0" stroke="#D4537E" stroke-width="3"/><ellipse cx="60" cy="76" rx="26" ry="17" fill="#D4537E"/><circle cx="60" cy="46" r="20" fill="#fff" stroke="#D4537E" stroke-width="2"/><circle cx="53" cy="44" r="3" fill="#4B1528"/><circle cx="67" cy="44" r="3" fill="#4B1528"/><path d="M53 54 Q60 60 67 54" stroke="#4B1528" stroke-width="2" fill="none" stroke-linecap="round"/><circle cx="28" cy="46" r="10" fill="#fff" stroke="#D4537E" stroke-width="1.5"/><circle cx="24" cy="42" r="2.5" fill="#F09595"/><circle cx="32" cy="42" r="2.5" fill="#ED93B1"/><circle cx="24" cy="50" r="2.5" fill="#AFA9EC"/><circle cx="32" cy="50" r="2.5" fill="#85B7EB"/><circle cx="28" cy="46" r="2" fill="#EF9F27"/><line x1="38" y1="46" x2="45" y2="46" stroke="#D4537E" stroke-width="1.5"/><line x1="87" y1="30" x2="93" y2="65" stroke="#D4537E" stroke-width="3" stroke-linecap="round"/><ellipse cx="90" cy="28" rx="7" ry="5" fill="#4B1528" transform="rotate(-30 90 28)"/></svg>`,
+  sage:`<svg viewBox="0 0 120 120" width="110" height="110" xmlns="http://www.w3.org/2000/svg"><circle cx="60" cy="60" r="54" fill="#F1EFE8" stroke="#B4B2A9" stroke-width="3"/><ellipse cx="60" cy="76" rx="26" ry="17" fill="#B4B2A9"/><circle cx="60" cy="46" r="20" fill="#fff" stroke="#B4B2A9" stroke-width="2"/><circle cx="53" cy="44" r="3" fill="#2C2C2A"/><circle cx="67" cy="44" r="3" fill="#2C2C2A"/><path d="M54 54 Q60 58 66 54" stroke="#2C2C2A" stroke-width="1.5" fill="none" stroke-linecap="round"/><path d="M40 30 Q60 18 80 30" stroke="#888780" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M42 26 Q60 14 78 26" stroke="#B4B2A9" stroke-width="2" fill="none" stroke-linecap="round"/><circle cx="28" cy="68" r="7" fill="#F1EFE8" stroke="#888780" stroke-width="1.5"/><circle cx="92" cy="68" r="7" fill="#F1EFE8" stroke="#888780" stroke-width="1.5"/></svg>`,
+};
+
+const TKEYS=Object.keys(TYPES);
+let step=0,ans=new Array(QS.length).fill(null),result=null;
+
+function calcResult(){
+  const scores={L:0,I:0,A:0,T:0,S:0,D:0,G:0,B:0};
+  ans.forEach((a,qi)=>{
+    if(a===null)return;
+    const w=[1,2,3,4,5][a];
+    scores[QS[qi].axis]+=w;
+  });
+  const ax1=scores.L>=scores.I?'L':'I';
+  const ax2=scores.A>=scores.T?'A':'T';
+  const ax3=scores.S>=scores.D?'S':'D';
+  const ax4=scores.G>=scores.B?'G':'B';
+  const code=ax1+ax2+ax3+ax4;
+  return {type:TYPES[code]||TYPES['LASG'],code,scores,ax1,ax2,ax3,ax4};
+}
+
+function render(){
+  const m=document.getElementById('main');
+  if(step>=QS.length){const res=calcResult();result=res;showResult(m,res);return;}
+  const q=QS[step];const sec=SECS[q.sec];
+  const pct=Math.round((step/QS.length)*100);const cur=ans[step];
+  m.innerHTML=`
+    <div class="prog-wrap">
+      <div class="prog-top"><span class="prog-label">${sec.name}</span><span class="prog-num">${step+1} / ${QS.length}</span></div>
+      <div class="pbar"><div class="pfill" style="width:${pct}%;background:${sec.color};"></div></div>
+    </div>
+    <div class="qcard">
+      <div class="qnum-badge" style="background:${sec.color};">Q${step+1}</div>
+      <div class="qtext">${q.q}</div>
+      <div>
+        <div class="likert-btns">
+          ${[0,1,2,3,4].map(i=>`
+            <button class="lbtn lbtn-s${i+1}${cur===i?' sel':''}" onclick="pick(${i})">
+              <div class="dot"><svg width="10" height="10" viewBox="0 0 10 10" fill="none"><path d="M1.5 5l2.5 2.5 4.5-4.5" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+              <span class="lico">${LICO[i]}</span>
+              <span class="ltxt">${LSHORT[i]}</span>
+            </button>`).join('')}
+        </div>
+        <div class="likert-labels">
+          <span class="llab" style="color:#E24B4A;">← 当てはまらない</span>
+          <span class="llab" style="color:#7F77DD;">当てはまる →</span>
+        </div>
+      </div>
+    </div>
+    <div class="nav">
+      <button class="btnb" onclick="goBack()" style="${step===0?'visibility:hidden':''}">← もどる</button>
+      <button class="btnn" onclick="goNext()" style="background:${sec.color};" ${cur===null?'disabled':''}>
+        ${step===QS.length-1?'結果を見る ✨':'つぎへ →'}
+      </button>
+    </div>`;
+}
+
+function pick(i){ans[step]=i;render();}
+function goBack(){if(step>0){step--;render();}}
+function goNext(){if(ans[step]===null)return;step++;render();}
+
+function showResult(m,res){
+  const r=res.type;const{scores,ax1,ax2,ax3,ax4}=res;
+  const cb=TYPES[r.compat.best]||TYPES['LASG'];
+  const cw=TYPES[r.compat.worst]||TYPES['LDDB'];
+  const tLI=scores.L+scores.I||1,tAT=scores.A+scores.T||1,tSD=scores.S+scores.D||1,tGB=scores.G+scores.B||1;
+  const pL=Math.round(scores.L/tLI*100),pA=Math.round(scores.A/tAT*100),pS=Math.round(scores.S/tSD*100),pG=Math.round(scores.G/tGB*100);
+  m.innerHTML=`
+    <div class="rpage" style="background:${r.bg};border-color:${r.bd};">
+      <div class="confrow">🎉✨🎊✨🎉</div>
+      <div class="illust-wrap">${ILLUST_SVG[r.illust]||''}</div>
+      <div style="text-align:center;margin-bottom:6px;">
+        <div class="code-badge" style="background:#fff;color:${r.tc};border-color:${r.col};">${r.code}</div>
+      </div>
+      <div style="text-align:center;margin-bottom:4px;">
+        <span class="rare-badge" style="background:#fff;color:${r.ic};border-color:${r.col};">${r.rareStars} ${r.rareName} — 診断者の${r.rare}%</span>
+      </div>
+      <div class="rtitle" style="color:${r.tc};">${r.name}</div>
+      <div style="text-align:center;font-size:12px;color:${r.ic};margin-bottom:6px;font-style:italic;">${r.sub}</div>
+      <div style="text-align:center;margin-bottom:12px;"><span class="rind" style="background:${r.col};color:${r.tc};">${r.keyword}</span></div>
+      <div class="sbox" style="background:#fff;border-color:${r.bd};">
+        <div class="sttl" style="color:${r.ic};">📊 あなたの4軸スコア</div>
+        <div class="axis-bars">
+          <div class="axis-bar-row"><span class="axis-bar-label" style="color:#534AB7;">L</span><div class="axis-bar-track"><div class="axis-bar-fill" style="width:${pL}%;background:#7F77DD;"></div></div><span class="axis-bar-r" style="color:#534AB7;">${pL}%</span><span style="font-size:10px;color:#aaa;width:20px;text-align:center;">vs</span><span class="axis-bar-label" style="color:#993556;">I</span><div class="axis-bar-track"><div class="axis-bar-fill" style="width:${100-pL}%;background:#D4537E;"></div></div><span class="axis-bar-r" style="color:#993556;">${100-pL}%</span></div>
+          <div class="axis-bar-row"><span class="axis-bar-label" style="color:#D4537E;">A</span><div class="axis-bar-track"><div class="axis-bar-fill" style="width:${pA}%;background:#D4537E;"></div></div><span class="axis-bar-r" style="color:#D4537E;">${pA}%</span><span style="font-size:10px;color:#aaa;width:20px;text-align:center;">vs</span><span class="axis-bar-label" style="color:#534AB7;">T</span><div class="axis-bar-track"><div class="axis-bar-fill" style="width:${100-pA}%;background:#7F77DD;"></div></div><span class="axis-bar-r" style="color:#534AB7;">${100-pA}%</span></div>
+          <div class="axis-bar-row"><span class="axis-bar-label" style="color:#0F6E56;">S</span><div class="axis-bar-track"><div class="axis-bar-fill" style="width:${pS}%;background:#1D9E75;"></div></div><span class="axis-bar-r" style="color:#0F6E56;">${pS}%</span><span style="font-size:10px;color:#aaa;width:20px;text-align:center;">vs</span><span class="axis-bar-label" style="color:#185FA5;">D</span><div class="axis-bar-track"><div class="axis-bar-fill" style="width:${100-pS}%;background:#378ADD;"></div></div><span class="axis-bar-r" style="color:#185FA5;">${100-pS}%</span></div>
+          <div class="axis-bar-row"><span class="axis-bar-label" style="color:#854F0B;">G</span><div class="axis-bar-track"><div class="axis-bar-fill" style="width:${pG}%;background:#EF9F27;"></div></div><span class="axis-bar-r" style="color:#854F0B;">${pG}%</span><span style="font-size:10px;color:#aaa;width:20px;text-align:center;">vs</span><span class="axis-bar-label" style="color:#3B6D11;">B</span><div class="axis-bar-track"><div class="axis-bar-fill" style="width:${100-pG}%;background:#639922;"></div></div><span class="axis-bar-r" style="color:#3B6D11;">${100-pG}%</span></div>
+        </div>
+      </div>
+      <div class="sbox" style="background:#fff;border-color:${r.bd};">
+        <div class="sttl" style="color:${r.ic};">🙋 どんなタイプ？</div>
+        <div class="sdesc" style="color:${r.tc};">${r.desc}</div>
+      </div>
+      <div class="sbox" style="background:#fff;border-color:${r.bd};">
+        <div class="sttl" style="color:${r.ic};">🌟 有名人で言うと</div>
+        <div class="famous-box"><div class="famous-main" style="color:${r.tc};">${r.famous}</div></div>
+      </div>
+      <div class="sbox" style="background:#fff;border-color:${r.bd};">
+        <div class="sttl" style="color:${r.ic};">💼 向いている職種</div>
+        <div class="pills">${r.jobs.map(j=>`<span class="pill" style="color:${r.ic};border-color:${r.bd};background:${r.bg};">${j}</span>`).join('')}</div>
+      </div>
+      <div class="sbox" style="background:#fff;border-color:${r.bd};">
+        <div class="sttl" style="color:${r.ic};">🏢 合いそうな企業・環境</div>
+        <div class="sdesc" style="color:${r.tc};">${r.corps}</div>
+      </div>
+      <div class="sbox" style="background:#fff;border-color:${r.bd};">
+        <div class="sttl" style="color:${r.ic};">💑 相性診断</div>
+        <div class="compat-grid">
+          <div class="compat-card" style="background:${cb.bg};border-color:${cb.bd};">
+            <span style="font-size:11px;font-weight:600;color:${cb.ic};display:block;margin-bottom:4px;">最強コンビ 🔥</span>
+            <div style="font-size:18px;font-weight:700;margin-bottom:4px;">${cb.code}</div>
+            <div class="compat-name" style="color:${cb.tc};">${cb.name}</div>
+            <div class="compat-desc" style="color:${cb.ic};">${r.compat.bestDesc}</div>
+          </div>
+          <div class="compat-card" style="background:${cw.bg};border-color:${cw.bd};">
+            <span style="font-size:11px;font-weight:600;color:${cw.ic};display:block;margin-bottom:4px;">衝突注意 ⚡</span>
+            <div style="font-size:18px;font-weight:700;margin-bottom:4px;">${cw.code}</div>
+            <div class="compat-name" style="color:${cw.tc};">${cw.name}</div>
+            <div class="compat-desc" style="color:${cw.ic};">${r.compat.worstDesc}</div>
+          </div>
+        </div>
+        <div style="font-size:11px;text-align:center;color:${r.ic};margin-top:10px;">👆 友達にも診断させて相性チェックしてみよう</div>
+      </div>
+      <div class="sbox" style="background:${r.tc};border-color:${r.bd};">
+        <div class="sttl" style="color:${r.col};">✉️ 一言アドバイス</div>
+        <div class="advice-txt">"${r.advice}"</div>
+      </div>
+      <div style="margin-top:12px;">
+        <div style="font-size:11px;text-align:center;color:${r.ic};margin-bottom:8px;">👇 スクショしてストーリーに貼ろう</div>
+        <div class="share-card" style="background:${r.bg};border-color:${r.col};">
+          <div style="font-size:10px;font-weight:600;letter-spacing:0.08em;color:${r.ic};margin-bottom:6px;">就活キャリア診断 — LABS型</div>
+          <div style="font-size:32px;font-weight:700;letter-spacing:8px;color:${r.tc};margin-bottom:2px;">${r.code}</div>
+          <div style="font-size:18px;font-weight:700;color:${r.tc};margin-bottom:2px;">${r.name}</div>
+          <div style="font-size:11px;font-style:italic;color:${r.ic};margin-bottom:8px;">${r.sub}</div>
+          <div class="share-facts">
+            <div class="share-fact" style="color:${r.ic};"><span class="share-fact-num" style="color:${r.tc};">${r.rare}%</span>希少度</div>
+            <div class="share-fact" style="color:${r.ic};"><span class="share-fact-num" style="color:${r.tc};">${r.rareName}</span>レアリティ</div>
+            <div class="share-fact" style="color:${r.ic};"><span class="share-fact-num" style="color:${r.tc};">${cb.code}</span>最強相性</div>
+          </div>
+          <div style="font-size:11px;color:${r.ic};margin-bottom:8px;">#就活 #キャリア診断 #${r.code} #${r.name}</div>
+          <div class="share-btns">
+            <button class="share-btn" style="background:${r.col};color:${r.tc};border-color:${r.col};" onclick="copyText()">📋 コピー</button>
+            <button class="share-btn" style="color:${r.ic};border-color:${r.bd};" onclick="tweetResult()">𝕏 ポスト</button>
+          </div>
+        </div>
+      </div>
+      <div class="cta-box">
+        <div style="font-size:22px;margin-bottom:6px;">🗓️</div>
+        <div class="cta-title">あなたのキャリア、プロと一緒に考えませんか？</div>
+        <div class="cta-sub">診断結果をもとに、就活のプロが<br>あなたに合った企業・職種を一緒に探します。<br>無料面談実施中 — 学年を選んでご予約ください。</div>
+        <div class="cta-grade">
+          <a href="https://jobtv.eeasy.jp/careeradviser27" target="_blank" class="cta-btn">
+            <span class="cta-grade-label">2027年卒向け</span>
+            <span>就活面談を予約する →</span>
+          </a>
+          <a href="https://jobtv.eeasy.jp/jobtv_28careeradviser" target="_blank" class="cta-btn">
+            <span class="cta-grade-label">2028年卒向け</span>
+            <span>就活面談を予約する →</span>
+          </a>
+        </div>
+      </div>
+      <button class="retry-btn" style="color:${r.ic};border-color:${r.bd};" onclick="restart()">もう一度やってみる 🔄</button>
+    </div>`;
+}
+
+function copyText(){
+  const r=result.type;
+  const txt=`【就活キャリア診断 LABS型】\n私のタイプは「${r.code}」${r.name}！\n診断者の${r.rare}%しかいない${r.rareName}タイプ！\n${r.keyword}\n#就活 #キャリア診断 #${r.code}`;
+  if(navigator.clipboard){navigator.clipboard.writeText(txt).then(()=>alert('コピーしました！'));}
+  else{const t=document.createElement('textarea');t.value=txt;document.body.appendChild(t);t.select();document.execCommand('copy');document.body.removeChild(t);alert('コピーしました！');}
+}
+function tweetResult(){
+  const r=result.type;
+  const txt=encodeURIComponent(`【就活キャリア診断 LABS型】私のタイプは「${r.code}」${r.name}！診断者の${r.rare}%しかいない${r.rareName}タイプ！${r.keyword} #就活 #キャリア診断 #${r.code}`);
+  window.open(`https://twitter.com/intent/tweet?text=${txt}`,'_blank');
+}
+function restart(){step=0;ans=new Array(QS.length).fill(null);result=null;render();}
+render();
+</script>
+</body>
+</html>
